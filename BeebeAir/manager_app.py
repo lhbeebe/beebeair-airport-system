@@ -4,10 +4,7 @@ import hashlib
 from functools import wraps
 from flask import Flask, session, request, render_template, redirect, url_for
 
-# START-STUDENT-CODE
-# Define the DSN for the ODBC connection to your PostgreSQL database.
 DSN = "DSN=lhbeebe"
-# END-STUDENT-CODE
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.urandom(24)
@@ -39,11 +36,6 @@ def parse_int(value):
 
 
 def get_employees():
-    # START-STUDENT-CODE
-    # 1. Connect to the database using pyodbc and DSN.
-    # 2. Retrieve employees with their roles (Manager, Technician, ATC) or blank.
-    # 3. Close the connection and return the result.
-
     employees = []
 
     try:
@@ -66,8 +58,6 @@ def get_employees():
         cnxn.close()
     except Exception as ex:
         print("get_employees error:", ex)
-
-    # END-STUDENT-CODE
     return employees
 
 
