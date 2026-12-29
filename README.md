@@ -49,24 +49,18 @@ Main tables:
 - `passenger`: passenger details
 - `booking`: links passengers to flights
  
-The full schema is in [`database/schema.sql`](database/schema.sql). Sample data is in [`database/seed.sql`](database/seed.sql).
+The full schema is in [`make_database.sql`](make_database.sql).
  
 ## Project Structure
  
-<!-- EDIT: match your actual folders -->
 ```
 beebeair-airport-system/
-├── database/
-│   ├── schema.sql        # Table definitions and constraints
-│   └── seed.sql          # Sample data
-├── web/                  # Flask web interface
-│   ├── app.py
-│   ├── templates/
-│   └── requirements.txt
-├── desktop/              # Java Swing client
-│   └── src/
-├── docs/                 # ER diagram and screenshots
-├── .env.example          # Database connection template
+├── make_database.sql      # Creates the schema and constraints
+├── manager_app.py         # Flask web interface (ODBC)
+├── AirplaneTestApp.java   # Java Swing desktop client (JDBC)
+├── password.py            # Database credentials (default: guest)
+├── docs/                  # ER diagram and screenshots
+├── LICENSE
 └── README.md
 ```
  
@@ -84,36 +78,32 @@ beebeair-airport-system/
  
 ```bash
 createdb beebeair
-psql -d beebeair -f database/schema.sql
-psql -d beebeair -f database/seed.sql
+psql -d beebeair -f make_database.sql
 ```
  
 ### 2. Configure the connection
  
-Copy the example environment file and fill in your own database credentials:
- 
-```bash
-cp .env.example .env
-```
+Database credentials are in `password.py`, which defaults to the `guest` password. Edit that file to match your own PostgreSQL setup.
  
 ### 3. Run the web interface
  
 ```bash
-cd web
-pip install -r requirements.txt
-python app.py
+pip install flask pyodbc
+python manager_app.py
 ```
  
 Then open http://localhost:5000.
  
 ### 4. Run the desktop client
  
-<!-- EDIT: replace with your actual build/run steps -->
+Download the [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download/) and place the `.jar` in the project folder. Then:
+ 
 ```bash
-cd desktop
-javac -cp ".:lib/postgresql.jar" -d out src/*.java
-java -cp "out:lib/postgresql.jar" Main
+javac -cp ".:postgresql.jar" AirplaneTestApp.java
+java -cp ".:postgresql.jar" AirplaneTestApp
 ```
+ 
+On Windows, use `;` instead of `:` in the classpath.
  
 ## Screenshots
  
