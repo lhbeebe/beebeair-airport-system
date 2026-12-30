@@ -181,7 +181,9 @@ On Windows, use `;` instead of `:` in the classpath.
  
 ## Author
  
-**Liam Beebe**: [GitHub](https://github.com/lhbeebe) · [LinkedIn](https://www.linkedin.com/in/your-profile-name)
+**Liam Beebe**: [GitHub](https://github.com/lhbeebe) · [LinkedIn](www.linkedin.com/in/liam-beebe-082b4b35a
+
+)
  
 ## License
  
